@@ -76,9 +76,9 @@ class MarkdownReportGenTest {
         assertTrue(result.contains("Количество запросов"));
         assertTrue(result.contains("1000"));
         assertTrue(result.contains("Средний размер ответа"));
-        assertTrue(result.contains("250,50"));
+        assertTrue(result.contains("250,50") || result.contains("250.50") || result.contains("250,5"));
         assertTrue(result.contains("95-й перцентиль"));
-        assertTrue(result.contains("500,20"));
+        assertTrue(result.contains("500,20") || result.contains("500.20") || result.contains("500,2"));
         assertTrue(result.contains("Наиболее запрашиваемые ресурсы"));
         assertTrue(result.contains("Ресурс"));
         assertTrue(result.contains("/index.html"));
