@@ -1,9 +1,8 @@
 package backend.academy.reportGenerator;
 
-import backend.academy.InitialValues;
-import backend.academy.LogReport;
-import java.util.stream.Stream;
+import backend.academy.logProcessing.InitialValues;
+import backend.academy.logProcessing.LogReport;
 
 public interface ReportGenerator {
-    public String generateReport(LogReport report, InitialValues metadata);
+    String generateReport(LogReport report, InitialValues metadata);
 }

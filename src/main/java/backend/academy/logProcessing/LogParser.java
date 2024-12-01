@@ -1,4 +1,4 @@
-package backend.academy;
+package backend.academy.logProcessing;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -25,6 +25,8 @@ public class LogParser {
     private static final Logger LOGGER = Logger.getLogger(LogParser.class.getName());
 
     public LogRecord parseLogLine(String logLine) {
+        if (logLine == null) return null;
+
         Matcher matcher = PATTERN.matcher(logLine);
         if (!matcher.matches()) {
             LOGGER.warning("Строка не соответствует формату: " + logLine);
@@ -44,7 +46,7 @@ public class LogParser {
             String[] requestParts = request.split(" ");
             if (requestParts.length == 3) {
                 record.requestMethod(requestParts[0]);
-                record.requestUri(requestParts[1]);
+                record.requestUri(unescape(requestParts[1]));
                 record.requestProtocol(requestParts[2]);
             } else {
                 LOGGER.warning("Неверный формат запроса у строки: " + logLine);
@@ -59,10 +61,13 @@ public class LogParser {
             record.httpUserAgent(matcher.group("httpUserAgent"));
         } catch (Exception e) {
             LOGGER.severe("Ошибка при парсинге строки: " + logLine);
-            LOGGER.severe("Ошибка: " + e.getMessage());
             return null;
         }
 
         return record;
+    }
+
+    private String unescape(String str) {
+        return str.replace("\\\"", "\"");
     }
 }

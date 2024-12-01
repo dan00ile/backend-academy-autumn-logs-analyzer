@@ -1,18 +1,15 @@
 package backend.academy.utils;
 
 import java.awt.Color;
-import java.io.PrintStream;
 
 public class ColorPrinter {
     private static final int CHAR_ANSI = 27;
     private final String textColor;
     private final String backgroundColor;
-    private final PrintStream outputStream;
 
-    public ColorPrinter(Color text, Color back, PrintStream out) {
+    public ColorPrinter(Color text, Color back) {
         this.textColor = colorToAnsi(text);
         this.backgroundColor = colorToAnsi(back);
-        this.outputStream = out;
     }
 
     private String colorToAnsi(Color color) {

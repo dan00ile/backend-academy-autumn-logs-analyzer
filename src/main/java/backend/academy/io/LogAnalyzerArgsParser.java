@@ -1,21 +1,33 @@
-package backend.academy.cli;
+package backend.academy.io;
 
 import com.beust.jcommander.JCommander;
 import com.beust.jcommander.ParameterException;
 import lombok.Getter;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.logging.ConsoleHandler;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class LogAnalyzerArgsParser {
-    private String[] args;
+    private static final Logger logger = Logger.getLogger(LogAnalyzerArgsParser.class.getName());
+    private final String[] args;
     @Getter
     LogAnalyzerArgs arguments;
 
     public LogAnalyzerArgsParser(String[] args) {
         this.args = args;
         this.arguments = new LogAnalyzerArgs();
+        setupLogger();
         parse();
+    }
+
+    private void setupLogger() {
+        ConsoleHandler consoleHandler = new ConsoleHandler();
+        consoleHandler.setLevel(Level.SEVERE);
+        logger.addHandler(consoleHandler);
     }
 
     private void parse() {
@@ -31,10 +43,8 @@ public class LogAnalyzerArgsParser {
                 jCommander.usage();
             }
         } catch (ParameterException e) {
-            System.err.println("Error: " + e.getMessage());
+            logger.severe("Ошибка при парсинге аргументов: " + e.getMessage());
             jCommander.usage();
-        } catch (Exception e) {
-            e.printStackTrace();
         }
     }
 
@@ -45,8 +55,8 @@ public class LogAnalyzerArgsParser {
         try {
             return LocalDateTime.parse(dateTimeStr, DateTimeFormatter.ISO_DATE_TIME);
         } catch (DateTimeParseException e) {
-            System.err.println("Неверный формат даты: " + dateTimeStr + ". Должен быть " +
-                "предоставлен ISO8601 формат(например, 2024-08-31T12:00:00).");
+            logger.severe("Неверный формат даты: " + dateTimeStr
+                + ". Предполагается ISO8601 формат(например, 2024-08-31T12:00:00).");
             System.exit(1);
             return null;
         }

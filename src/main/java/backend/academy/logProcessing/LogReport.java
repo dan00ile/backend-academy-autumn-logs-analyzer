@@ -1,4 +1,4 @@
-package backend.academy;
+package backend.academy.logProcessing;
 
 import java.util.Map;
 import lombok.AllArgsConstructor;
@@ -12,4 +12,6 @@ public class LogReport {
     private Map<Integer, Integer> statusCounts;
     private double averageResponseSize;
     private double percentile95ResponseSize;
+    private final Map<String, Integer> topIPs;
+    private final Map<String, Integer> topUserAgents;
 }
