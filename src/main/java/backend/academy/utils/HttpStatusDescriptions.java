@@ -1,8 +1,10 @@
 package backend.academy.utils;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import java.util.Arrays;
 
+@AllArgsConstructor
 @Getter
 public enum HttpStatusDescriptions {
     OK(200, "OK"),
@@ -22,23 +24,11 @@ public enum HttpStatusDescriptions {
     private final int code;
     private final String description;
 
-    HttpStatusDescriptions(int code, String description) {
-        this.code = code;
-        this.description = description;
-    }
-
     public static String getDescriptionByCode(int code) {
         return Arrays.stream(HttpStatusDescriptions.values())
             .filter(status -> status.code == code)
             .map(HttpStatusDescriptions::description)
             .findFirst()
-            .orElse("Unknown Status");
-    }
-
-    public static int getMaxDescriptionLength() {
-        return Arrays.stream(HttpStatusDescriptions.values())
-            .mapToInt(status -> status.description.length())
-            .max()
-            .orElse(0);
+            .orElse("Неизвестный статус");
     }
 }
