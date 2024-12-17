@@ -99,8 +99,6 @@ public class LogStatProcessorTest {
 
         assertEquals(1, report.totalRequests());
         assertEquals(1024, report.averageResponseSize());
-        // Я же правильно понимаю, что при вычислении 95-го перцентиля в "онлайне"
-        // он вычисляется с некоторой погрешностью?
         assertTrue(Math.abs(1024 - report.percentile95ResponseSize()) / 1024 < 0.05);
 
         assertEquals(1, report.topIPs().size());

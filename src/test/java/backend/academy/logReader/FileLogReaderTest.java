@@ -1,43 +1,67 @@
 package backend.academy.logReader;
 
+import backend.academy.logProcessing.LogParser;
+import backend.academy.logProcessing.LogRecord;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.io.TempDir;
 import org.mockito.junit.jupiter.MockitoExtension;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(MockitoExtension.class)
 class FileLogReaderTest {
+    private static final String TEST_LOG = "80.91.33.133 - - [17/May/2015:08:05:01 +0000] \"GET /downloads/product_1 HTTP/1.1\" 304 0 \"-\" \"Debian APT-HTTP/1.3 (0.8.16~exp12ubuntu10.17)\"";
     private FileLogReader logReader;
-    // Почему-то данный тест работает нормально локально, но не билдится на гите, решу проблему немного позже
+    private Path logsDir;
 
-    /*
+    @TempDir
+    Path tempDir;
+
     @BeforeEach
-    void setUp() {
+    void setUp() throws IOException {
         logReader = new FileLogReader(new LogParser());
+
+        logsDir = tempDir.resolve("logs");
+        Files.createDirectories(logsDir.resolve("one"));
+        Files.createDirectories(logsDir.resolve("two"));
+        Files.createDirectories(logsDir.resolve("three"));
+
+        Files.writeString(logsDir.resolve("one").resolve("logfile.txt"), TEST_LOG);
+        Files.writeString(logsDir.resolve("two").resolve("logfile.txt"), TEST_LOG);
+        Files.writeString(logsDir.resolve("three").resolve("logfile.txt"), TEST_LOG);
     }
 
     @Test
     void testReadLogStream_withGlobPattern() {
-        String path = "src\\test\\java\\backend\\academym\\logReader\\logs\\**\\logfile.txt";
-        Stream<LogRecord> resultStream = logReader.readLogStream(path);
+        String globPattern = logsDir.toString() + "\\**\\logfile.txt";
 
-        assertEquals(3, resultStream.count());
+        Stream<LogRecord> resultStream = logReader.readLogStream(globPattern);
+
+        assertEquals(3, resultStream.count(), "Должно быть прочитано 3 записи логов");
     }
 
     @Test
     void testReadLogStream_withoutGlobPattern() {
-        String path = "src\\test\\java\\backend\\academym\\logReader\\logs\\one\\logfile.txt";
-        Stream<LogRecord> resultStream = logReader.readLogStream(path);
+        Path specificLogFile = logsDir.resolve("one").resolve("logfile.txt");
+        String specificPath = specificLogFile.toString();
 
-        assertEquals(1, resultStream.count());
+        Stream<LogRecord> resultStream = logReader.readLogStream(specificPath);
+
+        assertEquals(1, resultStream.count(), "Должна быть прочитана 1 запись лога");
     }
 
     @Test
     void testReadLogStream_noMatchingFiles() {
-        String path = "src\\test\\java\\backend\\academym\\logReader\\logs\\one\\logfile1.txt";
-        Stream<LogRecord> resultStream = logReader.readLogStream(path);
+        Path nonExistentLogFile = logsDir.resolve("one").resolve("logfile1.txt");
+        String nonExistentPath = nonExistentLogFile.toString();
 
-        assertEquals(0, resultStream.count());
+        Stream<LogRecord> resultStream = logReader.readLogStream(nonExistentPath);
+
+        assertEquals(0, resultStream.count(), "Не должно быть прочитано записей логов");
     }
-
-     */
 }

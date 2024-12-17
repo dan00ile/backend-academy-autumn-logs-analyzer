@@ -2,58 +2,52 @@ package backend.academy.io;
 
 import java.io.File;
 import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.Objects;
-import org.junit.jupiter.api.AfterEach;
+import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ReportFileWriterTest {
     private static final String TEST_OUTPUT = "Test Report Output";
-    private static final String TEST_FILE_PATH = "src/test/java/backend/academym/io/testDirectory/report.md";
-    private static final String TEST_FILE_PATH_DIRECTORY = "src/test/java/backend/academym/io/testDirectory";
-    private static final String NON_EXISTENT_PATH = "src/test/java/backend/academym/io/nonExistentPath/report.md";
+    private static final String REPORT_FILE_NAME = "report.md";
+    private static final String TEST_DIRECTORY_NAME = "testDirectory";
+
+    @TempDir
+    Path tempDir;
 
     @Test
     void testWriteToFile_Success() {
-        ReportFileWriter.writeToFile(TEST_OUTPUT, TEST_FILE_PATH);
+        Path reportFilePath = tempDir.resolve(TEST_DIRECTORY_NAME).resolve(REPORT_FILE_NAME);
 
-        File file = new File(TEST_FILE_PATH);
+        ReportFileWriter.writeToFile(TEST_OUTPUT, reportFilePath.toString());
+
+        File file = reportFilePath.toFile();
         assertTrue(file.exists());
         assertTrue(file.isFile());
     }
 
     @Test
     void testWriteToFile_CreateDirectory() {
-        ReportFileWriter.writeToFile(TEST_OUTPUT, TEST_FILE_PATH);
+        Path reportFilePath = tempDir.resolve(TEST_DIRECTORY_NAME).resolve(REPORT_FILE_NAME);
 
-        assertTrue(Files.exists(Paths.get(TEST_FILE_PATH_DIRECTORY)));
+        ReportFileWriter.writeToFile(TEST_OUTPUT, reportFilePath.toString());
+
+        Path directoryPath = tempDir.resolve(TEST_DIRECTORY_NAME);
+        assertTrue(Files.exists(directoryPath));
+        assertTrue(Files.isDirectory(directoryPath));
     }
 
     @Test
     void testWriteToFile_CreateParentDirectory() {
-        ReportFileWriter.writeToFile(TEST_OUTPUT, NON_EXISTENT_PATH);
+        Path nonExistentPath = tempDir.resolve("nonExistentPath").resolve(REPORT_FILE_NAME);
 
-        assertTrue(Files.exists(Paths.get(NON_EXISTENT_PATH)));
-    }
+        ReportFileWriter.writeToFile(TEST_OUTPUT, nonExistentPath.toString());
 
-    @AfterEach
-    void cleanUp() {
-        deleteFileOrDirectory(new File(TEST_FILE_PATH_DIRECTORY));
-        deleteFileOrDirectory(new File(TEST_FILE_PATH));
-        deleteFileOrDirectory(new File(NON_EXISTENT_PATH));
-    }
+        assertTrue(Files.exists(nonExistentPath), "Файл должен быть создан");
+        assertTrue(Files.isRegularFile(nonExistentPath));
 
-    private void deleteFileOrDirectory(File file) {
-        if (file.exists()) {
-            if (file.isDirectory()) {
-                for (File f : Objects.requireNonNull(file.listFiles())) {
-                    f.deleteOnExit();
-                }
-                file.deleteOnExit();
-            } else {
-                file.delete();
-            }
-        }
+        Path parentDir = nonExistentPath.getParent();
+        assertTrue(Files.exists(parentDir), "Родительская директория должна быть создана");
+        assertTrue(Files.isDirectory(parentDir));
     }
 }
