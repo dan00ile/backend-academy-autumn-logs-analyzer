@@ -19,10 +19,11 @@ public class URLLogReader implements LogReader {
         try {
             URI uri = new URI(path);
             URL url = uri.toURL();
-            BufferedReader reader = new BufferedReader(new InputStreamReader(url.openStream()));
-            return reader.lines()
-                .map(parser::parseLogLine)
-                .filter(Objects::nonNull);
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(url.openStream()))) {
+                return reader.lines()
+                    .map(parser::parseLogLine)
+                    .filter(Objects::nonNull);
+            }
         } catch (Exception e) {
             throw new RuntimeException("Ошибка чтения лога через URL: " + path, e);
         }
