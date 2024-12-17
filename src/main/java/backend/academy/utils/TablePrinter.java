@@ -4,6 +4,7 @@ import lombok.experimental.UtilityClass;
 
 @UtilityClass
 public class TablePrinter {
+
     @SuppressWarnings("MultipleStringLiterals")
     public static String printTable(String[] headers, String[][] data) {
         StringBuilder sb = new StringBuilder();

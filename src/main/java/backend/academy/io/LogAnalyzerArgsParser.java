@@ -14,7 +14,7 @@ public class LogAnalyzerArgsParser {
     private static final Logger LOGGER = Logger.getLogger(LogAnalyzerArgsParser.class.getName());
     private final String[] args;
     @Getter
-    LogAnalyzerArgs arguments;
+    private LogAnalyzerArgs arguments;
 
     public LogAnalyzerArgsParser(String[] args) {
         this.args = args;

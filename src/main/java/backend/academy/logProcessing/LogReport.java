@@ -2,9 +2,11 @@ package backend.academy.logProcessing;
 
 import java.util.Map;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
 
 @AllArgsConstructor
+@Builder
 @Getter
 public class LogReport {
     private int totalRequests;

@@ -3,7 +3,8 @@ package backend.academy.io;
 import com.beust.jcommander.Parameter;
 import lombok.Getter;
 
-@Getter public class LogAnalyzerArgs {
+@Getter
+public class LogAnalyzerArgs {
     @Parameter(names = "--path", description = "Путь к лог-файлу(-ам) (поддерживает glob и url)", required = true)
     private String path;
 

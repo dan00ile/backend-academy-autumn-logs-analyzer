@@ -25,8 +25,8 @@ public class LogParserTest {
         assertNotNull(logRecord);
         assertEquals("127.0.0.1", logRecord.remoteAddr());
         assertEquals("user", logRecord.remoteUser());
-        assertEquals(LocalDateTime.of(2024, 11, 1, 15, 30, 45, 0)
-            , logRecord.timeLocal());
+        assertEquals(LocalDateTime.of(2024, 11, 1, 15, 30, 45, 0),
+            logRecord.timeLocal());
         assertEquals("GET", logRecord.requestMethod());
         assertEquals("/index.html", logRecord.requestUri());
         assertEquals("HTTP/1.1", logRecord.requestProtocol());

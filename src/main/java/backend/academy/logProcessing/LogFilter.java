@@ -20,8 +20,8 @@ public class LogFilter {
     }
 
     public Stream<LogRecord> filter(Stream<LogRecord> logStream) {
-        Stream<LogRecord> filteredStream;
-        filteredStream = logStream.filter(logRecord -> isWithinTimeRange(logRecord, fromTime, toTime));
+        Stream<LogRecord> filteredStream = logStream.filter(logRecord ->
+            isWithinTimeRange(logRecord, fromTime, toTime));
 
         for (int i = 0; i < filterFields.length; i++) {
             String field = filterFields[i].trim();
