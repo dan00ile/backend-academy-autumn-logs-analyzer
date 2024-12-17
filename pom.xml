@@ -79,6 +79,7 @@
         <junit-jupiter.version>5.11.0</junit-jupiter.version>
         <mockito.version>5.12.0</mockito.version>
         <rest-assured.version>5.5.0</rest-assured.version>
+        <sketches-java.version>0.8.3</sketches-java.version>
     </properties>
 
     <dependencies>
@@ -227,11 +228,6 @@
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
             <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.datadoghq</groupId>
-            <artifactId>sketches-java</artifactId>
-            <version>0.8.3</version>
         </dependency>
     </dependencies>
 
@@ -421,6 +417,12 @@
                 <version>${rest-assured.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.datadoghq</groupId>
+                <artifactId>sketches-java</artifactId>
+                <version>${sketches-java.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
