@@ -49,7 +49,11 @@ class FileLogReaderTest {
 
     @Test
     void testReadLogStream_withoutGlobPattern() {
-        String specificPath = logsDir.toString() + "/one/logfile.txt";;
+        String specificPath = logsDir.toString() + "/one/logfile.txt";
+
+        System.out.println("Logs directory: " + logsDir);
+        System.out.println("Specific path: " + specificPath);
+
 
         Stream<LogRecord> resultStream = logReader.readLogStream(specificPath);
 
