@@ -11,13 +11,11 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.logging.Logger;
 import java.util.stream.Stream;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
 public class FileLogReader implements LogReader {
-    private static final Logger LOGGER = Logger.getLogger(FileLogReader.class.getName());
     private final LogParser parser;
 
     @Override
@@ -48,7 +46,7 @@ public class FileLogReader implements LogReader {
             });
 
         } catch (IOException e) {
-            throw new RuntimeException("Ошибка при обходе файлов: " + path + e.getMessage(), e);
+            throw new RuntimeException("Ошибка при обходе файлов: " + pattern + e.getMessage(), e);
         }
 
         return logRecords.stream();

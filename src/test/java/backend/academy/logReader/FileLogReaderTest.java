@@ -52,7 +52,6 @@ class FileLogReaderTest {
     }
 
     // Директории создаются нормально, всё вроде хорошо, но при билде опять проблема....
-    @Disabled
     @Test
     void testReadLogStream_withoutGlobPattern() {
         String specificPath = logsDir.toString() + "/one/logfile.txt";
