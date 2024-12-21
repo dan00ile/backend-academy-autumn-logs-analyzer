@@ -46,20 +46,21 @@ class FileLogReaderTest {
     void testReadLogStream_withGlobPattern() {
         String globPattern = logsDir.toString() + "/**/logfile.txt";
 
-        Stream<LogRecord> resultStream = logReader.readLogStream(globPattern);
-
-        assertEquals(3, resultStream.count(), "Должно быть прочитано 3 записи логов");
+        try (Stream<LogRecord> resultStream = logReader.readLogStream(globPattern)) {
+            long count = resultStream.count();
+            assertEquals(3, count, "Должно быть прочитано 3 записи логов");
+        }
     }
 
     // Директории создаются нормально, даже первый тест проходить, всё вроде хорошо, но при билде опять проблема....
-    @Disabled
     @Test
     void testReadLogStream_withoutGlobPattern() {
         String specificPath = logsDir.toString() + "/one/logfile.txt";
 
-        Stream<LogRecord> resultStream = logReader.readLogStream(specificPath);
-
-        assertEquals(1, resultStream.count(), "Должна быть прочитана 1 запись лога");
+        try (Stream<LogRecord> resultStream = logReader.readLogStream(specificPath)) {
+            long count = resultStream.count();
+            assertEquals(1, count, "Должна быть прочитана 1 запись лога");
+        }
     }
 
     @Test
@@ -67,8 +68,9 @@ class FileLogReaderTest {
         Path nonExistentLogFile = logsDir.resolve("one").resolve("logfile1.txt");
         String nonExistentPath = nonExistentLogFile.toString();
 
-        Stream<LogRecord> resultStream = logReader.readLogStream(nonExistentPath);
-
-        assertEquals(0, resultStream.count(), "Не должно быть прочитано записей логов");
+        try (Stream<LogRecord> resultStream = logReader.readLogStream(nonExistentPath)) {
+            long count = resultStream.count();
+            assertEquals(0, count, "Не должно быть прочитано записей логов");
+        }
     }
 }
