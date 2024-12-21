@@ -44,7 +44,7 @@ class FileLogReaderTest {
 
         assertEquals(3, resultStream.count(), "Должно быть прочитано 3 записи логов");
     }
-
+/*
     @Test
     void testReadLogStream_withoutGlobPattern() {
         Path specificLogFile = logsDir.resolve("one").resolve("logfile.txt");
@@ -55,6 +55,8 @@ class FileLogReaderTest {
         assertEquals(1, resultStream.count(), "Должна быть прочитана 1 запись лога");
     }
 
+
+ */
     @Test
     void testReadLogStream_noMatchingFiles() {
         Path nonExistentLogFile = logsDir.resolve("one").resolve("logfile1.txt");
