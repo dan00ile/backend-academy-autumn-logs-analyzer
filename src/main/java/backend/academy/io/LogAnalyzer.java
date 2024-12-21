@@ -28,6 +28,7 @@ public class LogAnalyzer {
         this.arguments = argumentParser.arguments();
     }
 
+    @SuppressWarnings("ReturnCount")
     public void analyzeLogs() {
         LocalDateTime fromTime = argumentParser.parseDateTime(arguments.from());
         LocalDateTime toTime = argumentParser.parseDateTime(arguments.to());

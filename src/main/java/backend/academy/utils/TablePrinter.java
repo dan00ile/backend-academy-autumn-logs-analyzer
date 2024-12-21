@@ -4,6 +4,7 @@ import lombok.experimental.UtilityClass;
 
 @UtilityClass
 public class TablePrinter {
+    private static final String END = "\n";
 
     @SuppressWarnings("MultipleStringLiterals")
     public static String printTable(String[] headers, String[][] data) {
@@ -31,14 +32,14 @@ public class TablePrinter {
             sb.append(String.format("%-" + maxColumnWidths[i] + "s", headers[i]));
             sb.append(" ┃ ");
         }
-        sb.append("\n");
+        sb.append(END);
 
         sb.append("┃");
         for (int i = 0; i < headers.length; i++) {
             sb.append("━".repeat(maxColumnWidths[i] + 2));
             sb.append("┃");
         }
-        sb.append("\n");
+        sb.append(END);
 
         for (String[] row : data) {
             sb.append("┃ ");
@@ -46,7 +47,7 @@ public class TablePrinter {
                 sb.append(String.format("%-" + maxColumnWidths[i] + "s", row[i]));
                 sb.append(" ┃ ");
             }
-            sb.append("\n");
+            sb.append(END);
         }
 
         printBottomBorder(sb, maxColumnWidths);
@@ -61,7 +62,7 @@ public class TablePrinter {
             sb.append("┳");
         }
         sb.setLength(sb.length() - 1);
-        sb.append("┓\n");
+        sb.append("┓").append(END);
     }
 
     private static void printBottomBorder(StringBuilder sb, int[] maxColumnWidths) {
@@ -71,6 +72,6 @@ public class TablePrinter {
             sb.append("┻");
         }
         sb.setLength(sb.length() - 1);
-        sb.append("┛\n");
+        sb.append("┛").append(END);
     }
 }

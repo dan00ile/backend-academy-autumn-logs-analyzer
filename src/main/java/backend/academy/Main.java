@@ -2,7 +2,9 @@ package backend.academy;
 
 import backend.academy.io.LogAnalyzer;
 import java.util.logging.Logger;
+import lombok.experimental.UtilityClass;
 
+@UtilityClass
 public class Main {
 
     private static final Logger LOGGER = Logger.getLogger(Main.class.getName());
