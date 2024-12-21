@@ -18,6 +18,7 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class FileLogReader implements LogReader {
     private final LogParser parser;
+    private static final String READ_FILE_ERROR_MESSAGE = "Ошибка чтения файла: ";
 
     @Override
     public Stream<LogRecord> readLogStream(String path) {
@@ -35,7 +36,7 @@ public class FileLogReader implements LogReader {
                     .filter(Objects::nonNull)
                     .toList();
             } catch (IOException e) {
-                throw new RuntimeException("Ошибка при чтении файла: " + filePath, e);
+                throw new RuntimeException(READ_FILE_ERROR_MESSAGE + filePath, e);
             }
 
             return logRecords.stream();
@@ -68,7 +69,7 @@ public class FileLogReader implements LogReader {
                         .filter(Objects::nonNull)
                         .forEach(logRecords::add);
                 } catch (IOException e) {
-                    throw new RuntimeException("Ошибка при чтении файла: " + file, e);
+                    throw new RuntimeException(READ_FILE_ERROR_MESSAGE + file, e);
                 }
             });
         } catch (IOException e) {
