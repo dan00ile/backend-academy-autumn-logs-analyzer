@@ -2,6 +2,8 @@ package backend.academy.logReader;
 
 import backend.academy.logProcessing.LogParser;
 import backend.academy.logProcessing.LogRecord;
+import lombok.SneakyThrows;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -16,14 +18,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @ExtendWith(MockitoExtension.class)
 class FileLogReaderTest {
     private static final String TEST_LOG = "80.91.33.133 - - [17/May/2015:08:05:01 +0000] \"GET /downloads/product_1 HTTP/1.1\" 304 0 \"-\" \"Debian APT-HTTP/1.3 (0.8.16~exp12ubuntu10.17)\"";
-    private FileLogReader logReader;
-    private Path logsDir;
+    private static FileLogReader logReader;
+    private static Path logsDir;
 
-    @TempDir
-    Path tempDir;
+    @TempDir static Path tempDir;
 
-    @BeforeEach
-    void setUp() throws IOException {
+    @SneakyThrows
+    @BeforeAll
+    static void setUpClass() {
         logReader = new FileLogReader(new LogParser());
 
         logsDir = tempDir.resolve("logs");
@@ -36,24 +38,25 @@ class FileLogReaderTest {
         Files.writeString(logsDir.resolve("three").resolve("logfile.txt"), TEST_LOG);
     }
 
-//    @Test
-//    void testReadLogStream_withGlobPattern() {
-//        String globPattern = logsDir.toString() + "/**/logfile.txt";
-//
-//        Stream<LogRecord> resultStream = logReader.readLogStream(globPattern);
-//
-//        assertEquals(3, resultStream.count(), "Должно быть прочитано 3 записи логов");
-//    }
+    @Test
+    void testReadLogStream_withGlobPattern() {
+        String globPattern = logsDir.toString() + "/**/logfile.txt";
 
-//    @Test
-//    void testReadLogStream_withoutGlobPattern() {
-//        Path specificLogFile = logsDir.resolve("one").resolve("logfile.txt");
-//        String specificPath = specificLogFile.toString();
-//
-//        Stream<LogRecord> resultStream = logReader.readLogStream(specificPath);
-//
-//        assertEquals(1, resultStream.count(), "Должна быть прочитана 1 запись лога");
-//    }
+        Stream<LogRecord> resultStream = logReader.readLogStream(globPattern);
+
+        assertEquals(3, resultStream.count(), "Должно быть прочитано 3 записи логов");
+    }
+
+    @Test
+    void testReadLogStream_withoutGlobPattern() {
+        Path specificLogFile = logsDir.resolve("one").resolve("logfile.txt");
+        String specificPath = specificLogFile.toString();
+
+        Stream<LogRecord> resultStream = logReader.readLogStream(specificPath);
+
+        assertEquals(1, resultStream.count(), "Должна быть прочитана 1 запись лога");
+    }
+
 
     @Test
     void testReadLogStream_noMatchingFiles() {

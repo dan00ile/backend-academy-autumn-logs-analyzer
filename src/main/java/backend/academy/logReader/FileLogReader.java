@@ -48,7 +48,7 @@ public class FileLogReader implements LogReader {
             });
 
         } catch (IOException e) {
-            throw new RuntimeException("Ошибка при обходе файлов: " + path, e);
+            throw new RuntimeException("Ошибка при обходе файлов: " + path + e.getMessage(), e);
         }
 
         return logRecords.stream();
